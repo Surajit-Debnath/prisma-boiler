@@ -18,7 +18,7 @@ app.get("/", (req, res) => {
 // Create a user
 app.post("/api/users", async (req, res) => {
   try {
-    const { name, email, username } = req.body ?? {};
+    const { name, email, username ,age} = req.body ?? {};
 
     if (
       typeof name !== "string" ||
@@ -37,6 +37,7 @@ app.post("/api/users", async (req, res) => {
       name: name.trim(),
       email: email.trim().toLowerCase(),
       username: username.trim(),
+      age:age
     });
 
     return res.status(201).json({
